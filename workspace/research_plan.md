@@ -1,3 +1,52 @@
+# Qwen3-VL-2B-Thinking visual-evidence supervision
+
+Train a matched three-way comparison of general SFT, ② visual premises, and
+②+③ visual premises with verification witnesses. Evaluate the three final
+adapters and their untrained 2B base on fixed source-development data and
+MathVision free solving. Preference label ① is prepared for a separate
+follow-up. [Frozen SFT design](../plan/visual_evidence_sft_20261205.md)
+
+The current Slurm jobs continue on the source server. The same three conditions
+can run under a new run ID and local Slurm allocation on a second server, using
+the verified exported data and archived 4B diagnostic. Keep runs and receipts
+separate. [Research and transfer handoff](../reports/research_handoff_2026-12-05.md)
+
+# MathVision source-stroke tracing — COMPLETE (2026-11-26 KST)
+
+Slurm 14866 completed at 04:59:52 KST (2:18:29 on 8 H100s, 18.46 allocated GPU-hours). Verified 3,040 LMMS-Eval grades, 5,384 full generations and 16-item technical smoke. Marked candidate vote 2,007/3,040 (66.02%) vs matched plain vote 1,997 (65.69%), +0.33 pp [−0.11,+0.76]. Marked standalone 1,881 vs plain 1,905. Frozen prior 1,996, native 1,887. The method supplied 21 correct candidates on 497 previously uncovered questions vs 14 plain; neither vote adopted any of them. Target 2,100 still 93 away. This requested full evaluation and source audit are complete. [Results](../runs/mathvision_trace_guides_20261126/result.md) · [Output review](../runs/mathvision_trace_guides_20261126/output_analysis/interpretation.md) · [Protocol](../runs/mathvision_trace_guides_20261126/protocol.md).
+
+# MathVision iterative accuracy goal — PAUSED (2026-11-25T20:05:27+09:00)
+
+The user asked to stop the current terminal-choice job, 14861. Cancelled while pending with zero GPU allocation or outputs. The iterative goal is paused. Preserve the frozen plan and the predeclared CPU control. Submit no experiment until the user requests a resume. [Workflow state](workflow_state.md).
+
+Cycles 5–9 are complete and audited. Highest exploratory score is 65.66% (1,996/3,040) from the visible scalar candidate addition. Delaying options with strict scalar mapping gave no overall gain; many numerical results did not map. Cycle 10 tackles incomplete readout with one forced official choice after seeing the earlier evidence, preserving mapped outcomes. [Cycle 5 result](../runs/mathvision_unmarked_views_20261124/result.md) · [Cycle 6 result](../runs/mathvision_structure_readout_20261125/result.md) · [Cycle 7 result](../runs/mathvision_pixel_measurements_20261125/result.md) · [Cycle 8 result](../runs/mathvision_ocr_bindings_20261125/result.md) · [Cycle 9 result](../runs/mathvision_delayed_choices_20261125_v2/result.md) · [Cycle 10 protocol](../runs/mathvision_late_choice_readout_20261125_v2/protocol.md).
+
+The user authorized repeating full evaluation, source-checked output analysis, and evidence-driven method revision until they ask to stop. The target is at least 2,100/3,040 correct, an absolute improvement of at least seven percentage points over the frozen Qwen3-VL-4B-Thinking native baseline of 1,887/3,040. Preserve the checkpoint, primary MathVision split, and pinned LMMS-Eval scorer. Use a single predeclared successor per cycle, with a technical smoke and at most eight H100s for eight hours per GPU cycle. Report accuracy, paired gains/losses, generation coverage, cost, and supported failure mechanisms before selecting the next change. Label iterative results on this reused benchmark as exploratory. Preserve all trials. [Relation-reading audit](../runs/mathvision_relation_reading_20261123/result.md) · [Candidate-verification audit](../runs/mathvision_candidate_consequence_20261124/result.md) · [Executable-candidate audit](../runs/mathvision_executable_candidate_20261124/result.md) · [Visual-likelihood audit](../runs/mathvision_visual_likelihood_20261124/result.md) · [Current unmarked-views protocol](../runs/mathvision_unmarked_views_20261124/protocol.md) · [Workflow state](workflow_state.md).
+
+# MathVision relation-targeted reading — COMPLETE (2026-11-24)
+
+The user paused the run on 2026-11-23 at 14:17 KST and later requested continuation. Resume the 5,912 remaining item–arm pairs using the frozen outputs and configuration. The remaining allocation limit is seven hours and three minutes on eight H100s within the original eight-hour total. See [workflow state](workflow_state.md) for current progress. The original scope is below.
+
+Evaluate one frozen full-test paired comparison on Qwen3-VL-4B-Thinking. Use the identical saved native answer for all three conditions, with an additional independent sample, a generic reobservation candidate, and a relation-targeted candidate where the model chooses the required relation and source areas. Match the per-item extra generation ceiling at 40,960 tokens and share a blind selection rule. The primary comparison is final-answer accuracy against resampling. Also report the comparison to generic reobservation, correct alternative coverage, actual input/output cost, and source-checked output failures. The evaluation is exploratory on prior-exposed MathVision. Use eight Slurm H100s for a single eight-hour allocation including technical smoke. Complete all 3,040 items per arm, verify LMMS-Eval, and audit outputs. [Frozen protocol](../runs/mathvision_relation_reading_20261123/protocol.md).
+
+# MathVision iterative improvement — COMPLETE (2026-11-23)
+
+The best tested inference-time policy was unique plurality over the saved Qwen3-VL-4B-Thinking candidate pool, 63.16% against 62.07% native on all 3,040 MathVision test items, +1.09 pp with 95% family interval [+0.11,+1.91]. Two completed iterations compared independent image verification (62.60%) and agreement across generation families (62.76%). Output audits verified examples of recovery and shared location or relation errors. This is exploratory performance evidence conditional on the shared candidate pool. The work stopped after observing an overall gain and checking its sensitivity to correlated votes. Other benchmarks and independent generation seeds are outside this completed evaluation. [Selection result](../runs/mathvision_evidence_selection_20261123_v2/result.md) · [Generation-family check](../runs/mathvision_family_consensus_20261123/result.md).
+
+# MathVision uncertainty-guided lookback — original scope
+
+Run one paired Qwen3-VL-4B-Thinking evaluation on all 3,040 MathVision test questions. Use the paper's online phrase-insertion settings and public phrase examples. Compare to a greedy baseline with identical prompt, decoding and image settings, then audit output changes. The primary metric is paired overall lmms-eval MathVision accuracy. Use eight Slurm H100s for at most six hours including technical validation; preserve outcomes regardless of direction. [Run protocol](../runs/mathvision_uncertainty_lookback_20261122/protocol.md).
+
+## Continued method development scope
+
+After completing and analyzing Lookback, improve the existing visual-premise method, run a full MathVision evaluation, inspect outcomes, and use the evidence to select the next iteration. The goal is overall MathVision accuracy improvement on Qwen3-VL-4B-Thinking. The method should be transferable by design. Cross-benchmark evaluation is deferred by the user. Results from successive MathVision attempts are development evidence on an exposed benchmark, so preserve every trial and check seed sensitivity before treating a small improvement as reliable.
+
+The prior full test gives an actionable opportunity for verification. Across its three intervention outputs, at least one alternative was correct for 264 of the 1,153 baseline errors. An oracle that always retained the correct baseline output and recovered any such alternative would score 2,151/3,040. This is diagnostic headroom only, computed from the saved per-item lmms-eval scores. The tested replacement policies each lost more correct answers than they rescued. The next design should retain the native answer as a real fallback and require independent image evidence when a candidate revises a premises-dependent final answer. Freeze the comparison and stopping conditions before launching that iteration. Read the Lookback traces first to determine whether in-chain revision or selection among candidate explanations is better supported.
+
+# MathVision full-test baseline and premise checks — COMPLETE (2026-11-22)
+
+Completed the authorized four-condition full test. The pinned lmms-eval metric scored Qwen3-VL-4B-Thinking baseline 62.07%, generic lookback 60.79%, single-premise check 59.38%, and paired-premise check 61.41%. The baseline was within 2.07 percentage points of the technical report. None of the three interventions improved overall MathVision accuracy. Jobs 14597 and 14598 completed with eight H100s per job. [Run report](../runs/mathvision_premise_20261122_v2/result.md). Earlier authorizations and holds below are historical.
+
 # Current research status — PAUSED (2026-10-23T02:50:35.340469+00:00)
 
 Stage14E2 reader diagnostic is complete and analyzed. The user-requested pause now applies; no further research action or GPU allocation until resume. The broad acquisition-method goal is unachieved. Fresh32evaluation remains unused. [Result and resource closure](../outputs/stage14e_readout_mechanism/v1/reports/final_diagnostic_report_v1.md). Earlier plans/states below are preserved history.

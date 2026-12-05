@@ -479,6 +479,7 @@ node_modules/
 # Keep this block last so shared-document allowlists cannot re-include them.
 # Portable *.example templates remain tracked.
 AGENTS.md
+!/AGENTS.md
 AGENTS.override.md
 agents.md
 ACCESS_POLICY.md

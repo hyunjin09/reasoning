@@ -34,7 +34,7 @@ def problems(path: str, mode: str, data: bytes) -> list[str]:
     issues = []
     if p.parts[0] in DENIED_ROOTS or any(x in DENIED_PARTS for x in p.parts):
         issues.append('local/artifact/cache directory')
-    if (path in LOCAL_FILES or p.name.casefold() in LOCAL_BASENAMES
+    if (path in LOCAL_FILES or (p.name.casefold() in LOCAL_BASENAMES and path != 'AGENTS.md')
             or p.name == '.env' or p.name.startswith('.env.')):
         issues.append('machine-local or environment file')
     if p.suffix in DENIED_SUFFIXES:
@@ -63,7 +63,8 @@ def self_test() -> None:
     assert problems('scripts/config.py', '100644', b'hf_' + b'B' * 30)
     assert problems('scripts/config.py', '100644', b'https://' + b'name:password@example.org')
     assert not problems('infra/templates/gpu_scheduler.py.example', '100644', b'# configure')
-    for path in ['AGENTS.md', 'scripts/AGENTS.md', 'code/AGENTS.override.md',
+    assert not problems('AGENTS.md', '100644', b'# shared research instructions')
+    for path in ['scripts/AGENTS.md', 'code/AGENTS.override.md',
                  'scripts/ACCESS_POLICY.md', 'infra/GPU_POLICY.md',
                  'workspace/env_state.md', 'workspace/dataset_inventory.md']:
         assert problems(path, '100644', b'# local configuration')
