@@ -3,9 +3,10 @@
 Research code and records for reasoning-conditioned visual retrieval, evidence
 handoff, evidence-supply bottlenecks and acquisition methods on multimodal math.
 
-Start with the [current research and server handoff](reports/research_handoff_2026-12-05.md).
-It covers the evidence-acquisition findings, verified training data, the three
-matched Qwen3-VL-2B-Thinking SFT conditions and the separate preference stage.
+Start with the [completed 2B SFT results](reports/visual_evidence_sft_results_2026-12-06.md)
+and the [cross-server handoff for these runs](outputs/visual_evidence_sft_20261206/README.md).
+The [December 5 research handoff](reports/research_handoff_2026-12-05.md) explains
+the research background, verified labels and the separate preference stage.
 The [complete history](reports/research_history_all_stages_2026-11-19.md)
 catalogues the earlier stages, reports and provenance.
 

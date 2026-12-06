@@ -1,3 +1,35 @@
+# Visual-evidence SFT regression audit
+
+The [December 6 SFT report](../reports/visual_evidence_sft_results_2026-12-06.md)
+records the completed runs and the proposed comparison of compressed and native
+image-grounded reasoning traces. The [cross-server handoff](../outputs/visual_evidence_sft_20261206/README.md)
+contains Git-tracked metrics and the archive paths and checksums. The proposed
+follow-up remains at the design stage.
+
+An offline audit of the saved MathVision evaluations and 3,348 training targets was verified on 2026-12-06. The original shared prompt scored the frozen 2B base at 1,410/3,040 and the three adapters at 367–409/3,040. With typed prompts, 7,557 of 7,567 wrong grades across the adapters still had a single balanced final box. Median total generation lengths were 79, 128.5, and 145 tokens, compared with 13,322 for the original-prompt base. The median supervised reasoning texts were 57, 101, and 123 tokens, and the existing direct Transformers/PEFT development outputs were similarly short. These support a shared change in generation behavior as a leading explanation. The independent effects of trace length, optimization, and source/answer-type coupling remain unresolved. The typed prompt has no newly generated base comparator. [Audit and examples](../runs/visual_evidence_sft_regression_audit_20261206_r1/audit.json) · [Replay script](../runs/visual_evidence_sft_regression_audit_20261206_r1/audit.py)
+
+# Typed-prompt MathVision re-evaluation
+
+The three frozen SFT adapters ran on eight local RTX A6000 GPUs under `visual-evidence-mathvision-typed-r1.service`. All 3,040 item IDs and images are matched to the parent evaluation. The development-selected prompt rule removes the multiple-choice footer for open items and replaces it with the explicit choice instruction for multiple-choice items. Workers launched at `2026-12-06T02:05:55+00:00`. [Plan](../runs/visual_evidence_mathvision_typed_20261206_r1/plan.json) · [Launch](../runs/visual_evidence_mathvision_typed_20261206_r1/launch.json) · [Events](../runs/visual_evidence_mathvision_typed_20261206_r1/events.jsonl)
+
+Completed and verified all 9,120 responses at `2026-12-06T02:12:25+00:00`. General, premise and support scored 493, 516 and 544 correct, compared with 367, 409 and 404 under the original prompts for the same adapters. Among 1,508 open items, boxed letter-only answers fell from 1,297, 1,346 and 1,256 to 1, 3 and 2. This comparison measures the changed prompt policy on the already analyzed MathVision test set. [Results](../runs/visual_evidence_mathvision_typed_20261206_r1/evaluation/mathvision/results.json) · [Verification](../runs/visual_evidence_mathvision_typed_20261206_r1/complete.json)
+
+# Development prompt-format ablation
+
+Completed and verified the paired three-prompt comparison using the frozen ② adapter. On 32 numeric open development items, the original MathVision-style footer yielded 27 letter-only answers and four correct answers. Removing the footer sentence and explicitly naming the answer type both reduced letter-only answers to zero, with 17 and 13 correct respectively. On 32 multiple-choice development items the three prompts yielded 14, 12, and 16 correct. These findings are from development data under one sampling seed. Verified at `2026-12-06T01:58:38+00:00`. [Plan](../runs/visual_evidence_prompt_ablation_20261206_r1/plan.json) · [Results](../runs/visual_evidence_prompt_ablation_20261206_r1/results.json) · [Verification](../runs/visual_evidence_prompt_ablation_20261206_r1/complete.json)
+
+# A6000 matched visual-evidence SFT
+
+The user authorized three local fits on eight RTX A6000 GPUs, followed by full MathVision evaluation for the three final adapters and the base model. The SFT split is the frozen 3,348 examples in each arm. The prior Slurm jobs remain historical records. The local service `visual-evidence-sft-a6000-r1.service` started the general-arm one-step distributed check at `2026-12-05T15:48:49+00:00`, PID `1731010`. The launch record confirms BF16 and fused AdamW on all eight devices. Eight prespecified development prompts are used to inspect each final adapter. The final epoch remains the checkpoint-selection rule.
+
+[Launch record](../runs/visual_evidence_sft_20261205_a6000_r1/launch.json) · [Plan](../runs/visual_evidence_sft_20261205_a6000_r1/plan.json) · [Events](../runs/visual_evidence_sft_20261205_a6000_r1/events.jsonl)
+
+All three fits exited successfully after 105 updates and one epoch over 3,348 examples each. The final adapter hashes, finite logged losses, and eight shared development generations per arm are verified. [Monitoring](../runs/visual_evidence_sft_20261205_a6000_r1/monitoring/summary.json)
+
+The first evaluation preflight encountered the vLLM 0.11.0 Qwen3-VL visual-module prefix bug. The upstream prefix fix passed a development prompt with all three adapters. The replacement evaluation run started eight MathVision workers, followed in the queue by the base checkpoint and paired grading. [Evaluation plan](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r2/plan.json) · [Evaluation events](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r2/events.jsonl) · [vLLM patch](https://github.com/vllm-project/vllm/pull/27027)
+
+The successful eight-worker relaunch `visual_evidence_sft_20261205_a6000_r1_eval_r3` assigned separate loopback ports after a concurrent engine initialization collision. Each adapter has all 3,040 grades, giving 367, 409, and 404 correct for general, premise, and support. The base finished at 1,410/3,040 (46.38%), and paired grading verified all 12,160 responses. The three SFT arms were 34.31, 32.93, and 33.09 percentage points below base. For 1,413 numeric open-answer items, A–E-only completions occurred 1,226, 1,263, and 1,186 times in the adapters and zero times in base. [Final scores](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r3/evaluation/mathvision/results.json) · [Response audit](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r3/evaluation/mathvision/response-audit.json) [Adapter grades](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r3/evaluation/mathvision/adapter-scores.json) · [Format audit](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r3/evaluation/mathvision/adapter-format-audit.json) · [Evaluation events](../runs/visual_evidence_sft_20261205_a6000_r1_eval_r3/events.jsonl)
+
 # Cross-server visual-evidence handoff — 2026-12-05
 
 The [handoff](../reports/research_handoff_2026-12-05.md) records the research,

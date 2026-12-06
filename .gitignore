@@ -84,6 +84,10 @@ node_modules/
 
 # Exact published report allowlist. Raw outputs and other artifacts stay local.
 /outputs/**
+!/outputs/visual_evidence_sft_20261206/
+!/outputs/visual_evidence_sft_20261206/README.md
+!/outputs/visual_evidence_sft_20261206/metrics.json
+!/outputs/visual_evidence_sft_20261206/archive.sha256
 !/outputs/a6000_calibration/
 !/outputs/a6000_calibration_v2/
 !/outputs/blindtest_human_audit/

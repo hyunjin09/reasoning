@@ -89,6 +89,8 @@
 
 ## 새 서버에서 복원하고 다시 시작하기
 
+2026년 12월 6일 A6000 서버에서 세 SFT와 MathVision 평가를 모두 완료했다. 해당 실행부터 이어가려면 최신 결과와 산출물 위치를 확인한다. [실험 결과](visual_evidence_sft_results_2026-12-06.md) · [완료 실행 인계](../outputs/visual_evidence_sft_20261206/README.md)
+
 **코드·연구 문서는 GitHub, 라벨과 참조 이미지는 rsync.** 라벨 파일을 Git에 넣으면 이미지 참조를 함께 복원하지 못하고 원본 데이터와 대형 파생물의 버전 관리가 엉킨다. 아래 번들은 실제 입력이 참조하는 그림, 라벨, 검증 결과, 동결된 SFT 입력, 선택적으로 MathVision 평가 이미지까지 보존한다. 원본 ZIP/Arrow, 모델, `.venv`, 소스 Slurm 실행 디렉터리 전체는 번들 범위 밖이다. 두 서버 사이에 번갈아 복사할 때 완료된 run ID와 SHA256으로 출처를 고정하고 활성 run에 덮어쓰지 않는다.
 
 1. **대상 서버에서 동일 Git 커밋을 체크아웃한다.** 기존 로컬 `AGENTS.md`에 별도 정책이 있으면 pull 전에 백업하고, 다른 서버의 경로·Slurm 정책은 로컬 `AGENTS.override.md` 또는 환경 기록에 둔다. 저장소 루트는 새 서버에서 사용자와 합의된 경로를 사용한다. GPU 요청은 Slurm으로만 한다. 기존 모델은 `/data/research/models`, 원본 데이터는 `/data/research/datasets`를 먼저 확인한다. Geometry3K 원본은 `geometry3k/train.zip`, MathBook 원본은 `We-Math___we-math2.0-standard` 아래 Arrow이다. 준비된 번들로 학습할 때 원본 두 데이터셋의 재다운로드는 필요 없다.
