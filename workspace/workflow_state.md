@@ -1,3 +1,38 @@
+# Visual-evidence distillation handoff (2026-12-06 KST)
+
+The [cross-server handoff](../reports/visual_evidence_distillation_handoff_2026-12-06.md)
+records the five-paper review, attention timing evidence, candidate objectives,
+existing labels and proposed development-set diagnosis on the unmodified
+Qwen3-VL-2B-Thinking. The diagnosis compares a generic recheck, a specific
+relation to inspect, and verified visual facts against a shared-prefix
+baseline. Its outcome determines which supervision is worth testing.
+
+The user paused the native-versus-compressed trace SFT comparison after the CPU
+preflight. No new diagnosis, distillation, or evaluation was launched for this
+handoff. The source server's Slurm queue was empty on 2026-12-06 KST.
+
+# Saved 4B trace length comparison — CPU PREFLIGHT COMPLETE (2026-12-06 KST)
+
+Fast-forwarded this checkout to `3c8a59a` and retained the local cancellation
+record below. Verified the saved 4B responses and image provenance for all
+3,348 SFT rows. Of the 2,936 correct teacher responses, 453 exceed the
+8,192-token student cap with shared ②+③ supervision. Another 650 fit but
+contain an inline boxed expression that the existing renderer rejects.
+The 1,833 mechanically eligible traces still require visual and mathematical
+review. Two same-teacher compressed/native pairs passed source review and
+actual 2B tensor encoding. Also verified that 479 MathBook training rows have
+A–D options in the question text and letter answers with an empty structured
+`choices` field. Corrected the result report's original type description.
+No GPU resources were used for this pass. [Portable findings](../reports/visual_evidence_distillation_handoff_2026-12-06.md#보류된-sft의-확인-결과) · [Source-server replay and findings](../runs/visual_evidence_trace_length_preflight_20261206/finding.md)
+
+# Matched Qwen3-VL-2B-Thinking SFT — LOCAL JOBS CANCELLED (2026-12-06 KST)
+
+The user requested cancellation of all pending jobs on the current server.
+Slurm 15134 general, 15135 ② premise, and 15136 ②+③ support were cancelled
+at 17:33:32 KST while pending. Slurm accounting confirms zero elapsed time
+and no allocation for all three. The current user's local queue was empty
+after cancellation. [Cancellation receipt](../runs/visual_evidence_sft_20261205/cancellation_20261206.tsv)
+
 # Visual-evidence SFT regression audit
 
 The [December 6 SFT report](../reports/visual_evidence_sft_results_2026-12-06.md)

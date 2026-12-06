@@ -3,8 +3,11 @@
 Research code and records for reasoning-conditioned visual retrieval, evidence
 handoff, evidence-supply bottlenecks and acquisition methods on multimodal math.
 
-Start with the [completed 2B SFT results](reports/visual_evidence_sft_results_2026-12-06.md)
-and the [cross-server handoff for these runs](outputs/visual_evidence_sft_20261206/README.md).
+For the current research direction, start with the
+[visual-evidence distillation handoff](reports/visual_evidence_distillation_handoff_2026-12-06.md).
+The [completed 2B SFT results](reports/visual_evidence_sft_results_2026-12-06.md)
+and the [cross-server archive notes](outputs/visual_evidence_sft_20261206/README.md)
+cover the earlier training runs.
 The [December 5 research handoff](reports/research_handoff_2026-12-05.md) explains
 the research background, verified labels and the separate preference stage.
 The [complete history](reports/research_history_all_stages_2026-11-19.md)
